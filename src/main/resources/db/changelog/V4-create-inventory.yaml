@@ -1,0 +1,68 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-inventory-table
+      author: hamdi
+
+      changes:
+
+        - createTable:
+            tableName: inventory
+
+            columns:
+
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: product_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: available_quantity
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: reserved_quantity
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+
+        - createIndex:
+            tableName: inventory
+            indexName: idx_inventory_product_id
+            columns:
+              - column:
+                  name: product_id
+
+        - addForeignKeyConstraint:
+            baseTableName: inventory
+            baseColumnNames: product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            constraintName: fk_inventory_product

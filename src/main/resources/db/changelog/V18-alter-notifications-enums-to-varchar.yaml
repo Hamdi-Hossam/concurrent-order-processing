@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: alter-notifications-enums-to-varchar
+      author: hamdi
+
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE notifications
+              ALTER COLUMN status TYPE VARCHAR(50)
+              USING status::text;
+
+              ALTER TABLE notifications
+              ALTER COLUMN type TYPE VARCHAR(50)
+              USING type::text;

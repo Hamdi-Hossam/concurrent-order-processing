@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-audit-logs-table
+      author: hamdi
+
+      changes:
+
+        - createTable:
+            tableName: audit_logs
+
+            columns:
+
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: entity_type
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: entity_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: action
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: old_value
+                  type: TEXT
+
+              - column:
+                  name: new_value
+                  type: TEXT
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP

@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: alter-outbox-add-retry-fields
+      author: hamdi
+
+      changes:
+        - addColumn:
+            tableName: outbox_events
+            columns:
+              - column:
+                  name: retry_count
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: last_error
+                  type: TEXT
+
+              - column:
+                  name: next_retry_at
+                  type: TIMESTAMP

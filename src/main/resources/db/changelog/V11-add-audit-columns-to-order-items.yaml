@@ -1,0 +1,19 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: add-audit-columns-to-order-items
+      author: hamdi
+
+      changes:
+
+        - addColumn:
+            tableName: order_items
+            columns:
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP

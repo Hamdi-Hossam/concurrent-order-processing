@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: alter-outbox-add-updated-at
+      author: hamdi
+
+      changes:
+        - addColumn:
+            tableName: outbox_events
+            columns:
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP

@@ -1,0 +1,13 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: alter-user-role-to-varchar
+      author: hamdi
+
+      changes:
+
+        - sql:
+            sql: |
+              ALTER TABLE users
+              ALTER COLUMN role TYPE VARCHAR(50)
+              USING role::text;

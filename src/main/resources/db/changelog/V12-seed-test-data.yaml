@@ -1,0 +1,30 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: seed-test-data
+      author: hamdi
+
+      changes:
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+
+              - column:
+                  name: name
+                  value: Test User
+
+              - column:
+                  name: email
+                  value: test@test.com
+
+              - column:
+                  name: password
+                  value: password
+
+              - column:
+                  name: role
+                  value: CUSTOMER

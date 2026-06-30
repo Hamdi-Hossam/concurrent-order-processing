@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-enums
+      author: hamdi
+      changes:
+        - sql:
+            sql: |
+              CREATE TYPE user_role AS ENUM (
+                'ADMIN',
+                'CUSTOMER'
+              );
+
+              CREATE TYPE order_status AS ENUM (
+                'CREATED',
+                'INVENTORY_RESERVED',
+                'PAYMENT_PENDING',
+                'PAYMENT_SUCCESS',
+                'PAYMENT_FAILED',
+                'FULFILLED',
+                'CANCELLED'
+              );
+
+              CREATE TYPE payment_status AS ENUM (
+                'PENDING',
+                'SUCCESS',
+                'FAILED'
+              );
+
+              CREATE TYPE notification_status AS ENUM (
+                'PENDING',
+                'SENT',
+                'FAILED'
+              );
+
+              CREATE TYPE notification_type AS ENUM (
+                'EMAIL',
+                'SMS',
+                'PUSH'
+              );

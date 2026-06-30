@@ -1,0 +1,15 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: add-updated-at-column-to-notifications
+      author: hamdi
+
+      changes:
+
+        - addColumn:
+            tableName: notifications
+            columns:
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP

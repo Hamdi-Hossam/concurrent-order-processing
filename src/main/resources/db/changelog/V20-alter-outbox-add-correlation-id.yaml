@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: alter-outbox-add-correlation-id
+      author: hamdi
+
+      changes:
+        - addColumn:
+            tableName: outbox_events
+            columns:
+              - column:
+                  name: correlation_id
+                  type: VARCHAR(100)

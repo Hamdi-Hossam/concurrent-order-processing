@@ -1,0 +1,64 @@
+databaseChangeLog:
+
+  - include:
+      file: db/changelog/V1-create-enums.yaml
+
+  - include:
+      file: db/changelog/V2-create-users.yaml
+
+  - include:
+      file: db/changelog/V3-create-products.yaml
+
+  - include:
+      file: db/changelog/V4-create-inventory.yaml
+
+  - include:
+      file: db/changelog/V5-create-orders.yaml
+
+  - include:
+      file: db/changelog/V6-create-order-items.yaml
+
+  - include:
+      file: db/changelog/V7-create-payments.yaml
+
+  - include:
+      file: db/changelog/V8-create-notifications.yaml
+
+  - include:
+      file: db/changelog/V9-create-audit-logs.yaml
+
+  - include:
+      file: db/changelog/V10-create-outbox-events.yaml
+
+  - include:
+      file: db/changelog/V11-add-audit-columns-to-order-items.yaml
+
+  - include:
+      file: db/changelog/V12-seed-test-data.yaml
+
+  - include:
+      file: db/changelog/V13-alter-order-status-to-varchar.yaml
+
+  - include:
+      file: db/changelog/V14-alter-outbox-add-updated-at.yaml
+
+  - include:
+      file: db/changelog/V15-alter-payment-status-to-varchar.yaml
+
+  - include:
+      file: db/changelog/V16-create-processed-events.yaml
+
+  - include:
+      file: db/changelog/V17-add-updated-at-column-to-notifications.yaml
+
+  - include:
+      file: db/changelog/V18-alter-notifications-enums-to-varchar.yaml
+
+  - include:
+      file: db/changelog/V19-alter-outbox-add-retry-fields.yaml
+
+  - include:
+      file: db/changelog/V20-alter-outbox-add-correlation-id.yaml
+
+  - include:
+      file: db/changelog/V21-alter-user-role-to-varchar.yaml
